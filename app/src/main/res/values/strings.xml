@@ -1,0 +1,4 @@
+<resources>
+    <string name="app_name">MapApplication</string>
+    <string name="new_location">New Location : Latitude = %1$s, Longitude = %2$s, Altitude = %3$s avec une précision de %4$s mètres</string>
+</resources>
