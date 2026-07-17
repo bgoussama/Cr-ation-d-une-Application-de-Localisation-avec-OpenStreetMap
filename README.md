@@ -1,6 +1,6 @@
-# Création d'une Application de Localisation avec OpenStreetMap
+# OpenStreetMap Location Application
 
-> Application Android développée en Java permettant de récupérer la position de l’utilisateur, l’envoyer vers un backend PHP/MySQL, puis afficher les positions enregistrées sur une carte OpenStreetMap avec OSMDroid.
+> Android application developed in Java that retrieves the user's location, sends it to a PHP/MySQL backend, and displays saved positions on an OpenStreetMap using OSMDroid.
 
 ![Platform](https://img.shields.io/badge/platform-Android-green)
 ![Language](https://img.shields.io/badge/language-Java-orange)
@@ -10,29 +10,25 @@
 ![Database](https://img.shields.io/badge/database-MySQL-yellow)
 ![HTTP](https://img.shields.io/badge/network-Volley-red)
 
-## Objectif du lab
+## Lab Objective
 
-Ce lab a pour objectif de créer une application Android complète de localisation en temps réel.
+The objective of this lab is to create a complete real-time Android location application.
 
-L’application permet de :
+The application can:
 
-* demander la permission de localisation ;
-* récupérer la position GPS ou réseau de l’utilisateur ;
-* envoyer latitude, longitude, date et identifiant appareil vers un serveur PHP ;
-* stocker les positions dans une base MySQL ;
-* récupérer les positions enregistrées au format JSON ;
-* afficher les positions sur une carte OpenStreetMap ;
-* ajouter des marqueurs sur la carte avec OSMDroid.
+* request location permission;
+* retrieve the user's GPS or network location;
+* send the latitude, longitude, date, and device identifier to a PHP server;
+* store positions in a MySQL database;
+* retrieve saved positions in JSON format;
+* display positions on an OpenStreetMap;
+* add markers to the map using OSMDroid.
 
-## demo video 
-
-
+## Demo Video
 
 https://github.com/user-attachments/assets/81686610-c185-4d9e-b940-d2a6b8a4cfe0
 
-
-
-## Technologies utilisées
+## Technologies Used
 
 ### Android
 
@@ -52,60 +48,60 @@ https://github.com/user-attachments/assets/81686610-c185-4d9e-b940-d2a6b8a4cfe0
 * XAMPP
 * JSON
 
-## Architecture générale
+## General Architecture
 
 ```text
 MapApplication/
 │
-├── app/                         # Application Android Java
+├── app/                          # Java Android application
 │
-└── backend-map_project/          # Backend PHP/MySQL, optionnel
+└── backend-map_project/          # Optional PHP/MySQL backend
     │
     ├── createPosition.php
     ├── getPosition.php
     └── database.sql
 ```
 
-## Fonctionnement global
+## General Workflow
 
 ```text
-Utilisateur
+User
    ↓
-Lance l’application Android
+Launches the Android application
    ↓
-Autorise la localisation
+Grants location permission
    ↓
-L’application récupère latitude et longitude
+The application retrieves latitude and longitude
    ↓
-Volley envoie les données vers createPosition.php
+Volley sends the data to createPosition.php
    ↓
-PHP insère les données dans MySQL
+PHP inserts the data into MySQL
    ↓
-L’utilisateur clique sur "Afficher La Map"
+The user clicks "Show Map"
    ↓
-GoogleMapActivity ouvre OpenStreetMap
+GoogleMapActivity opens OpenStreetMap
    ↓
-L’application appelle getPosition.php
+The application calls getPosition.php
    ↓
-Les positions JSON sont transformées en marqueurs
+JSON positions are converted into markers
    ↓
-Les markers s’affichent sur la carte
+The markers are displayed on the map
 ```
 
-## Fonctionnalités
+## Features
 
-| Fonctionnalité     | Description                                                   |
-| ------------------ | ------------------------------------------------------------- |
-| Localisation       | Récupération de latitude et longitude avec `LocationManager`  |
-| Permission runtime | Demande de `ACCESS_FINE_LOCATION` et `ACCESS_COARSE_LOCATION` |
-| Envoi HTTP         | Envoi des positions vers PHP avec Volley                      |
-| Stockage distant   | Insertion des positions dans MySQL                            |
-| JSON               | Récupération des positions au format JSON                     |
-| Carte              | Affichage avec OpenStreetMap via OSMDroid                     |
-| Markers            | Ajout de marqueurs pour chaque position enregistrée           |
-| Backend local      | Utilisation de XAMPP avec PHP/MySQL                           |
+| Feature | Description |
+|---|---|
+| Location | Retrieves latitude and longitude using `LocationManager` |
+| Runtime permission | Requests `ACCESS_FINE_LOCATION` and `ACCESS_COARSE_LOCATION` |
+| HTTP requests | Sends positions to PHP using Volley |
+| Remote storage | Inserts positions into MySQL |
+| JSON | Retrieves positions in JSON format |
+| Map | Displays OpenStreetMap using OSMDroid |
+| Markers | Adds a marker for each saved position |
+| Local backend | Uses XAMPP with PHP/MySQL |
 
-## Structure Android
+## Android Structure
 
 ```text
 app/src/main/java/com/example/mapapplication/
@@ -121,19 +117,19 @@ app/src/main/res/layout/
 └── activity_google_map.xml
 ```
 
-## Interface utilisateur
+## User Interface
 
-L’écran principal contient un bouton :
+The main screen contains a button:
 
 ```text
-Afficher La Map
+Show Map
 ```
 
-Ce bouton ouvre l’activité contenant la carte OpenStreetMap.
+This button opens the activity containing the OpenStreetMap.
 
-## Permissions Android
+## Android Permissions
 
-Dans `AndroidManifest.xml` :
+In `AndroidManifest.xml`:
 
 ```xml
 <uses-permission android:name="android.permission.ACCESS_FINE_LOCATION" />
@@ -142,28 +138,28 @@ Dans `AndroidManifest.xml` :
 <uses-permission android:name="android.permission.ACCESS_NETWORK_STATE" />
 ```
 
-Comme le backend local utilise HTTP, l’application autorise le trafic clair :
+Because the local backend uses HTTP, the application allows cleartext traffic:
 
 ```xml
 android:usesCleartextTraffic="true"
 ```
 
-## Dépendances Gradle
+## Gradle Dependencies
 
 ```kotlin
 implementation("com.android.volley:volley:1.2.1")
 implementation("org.osmdroid:osmdroid-android:6.1.20")
 ```
 
-## Backend PHP/MySQL
+## PHP/MySQL Backend
 
-Le backend doit être placé dans le dossier XAMPP :
+The backend must be placed in the XAMPP directory:
 
 ```text
 C:\xampp\htdocs\map_project
 ```
 
-Fichiers backend :
+Backend files:
 
 ```text
 map_project/
@@ -173,15 +169,15 @@ map_project/
 └── database.sql
 ```
 
-## Base de données
+## Database
 
-Nom de la base :
+Database name:
 
 ```sql
 map_project
 ```
 
-Table :
+Table:
 
 ```sql
 CREATE TABLE IF NOT EXISTS `positions` (
@@ -194,19 +190,19 @@ CREATE TABLE IF NOT EXISTS `positions` (
 ) ENGINE=InnoDB DEFAULT CHARSET=utf8mb4;
 ```
 
-## Endpoints PHP
+## PHP Endpoints
 
-| Endpoint             | Méthode  | Rôle                           |
-| -------------------- | -------- | ------------------------------ |
-| `createPosition.php` | POST     | Insérer une position           |
-| `getPosition.php`    | GET/POST | Retourner toutes les positions |
+| Endpoint | Method | Role |
+|---|---|---|
+| `createPosition.php` | POST | Insert a position |
+| `getPosition.php` | GET/POST | Return all saved positions |
 
-## Exemple de réponse `createPosition.php`
+## Example `createPosition.php` Response
 
 ```json
 {
   "success": true,
-  "message": "Position enregistrée avec succès",
+  "message": "Position saved successfully",
   "received": {
     "latitude": "33.5731",
     "longitude": "-7.5898",
@@ -216,7 +212,7 @@ CREATE TABLE IF NOT EXISTS `positions` (
 }
 ```
 
-## Exemple de réponse `getPosition.php`
+## Example `getPosition.php` Response
 
 ```json
 {
@@ -233,44 +229,44 @@ CREATE TABLE IF NOT EXISTS `positions` (
 }
 ```
 
-## Configuration des URLs
+## URL Configuration
 
-### Émulateur Android Studio
+### Android Studio Emulator
 
-Dans `MainActivity.java` :
+In `MainActivity.java`:
 
 ```java
 String insertUrl = "http://10.0.2.2/map_project/createPosition.php";
 ```
 
-Dans `GoogleMapActivity.java` :
+In `GoogleMapActivity.java`:
 
 ```java
 String showUrl = "http://10.0.2.2/map_project/getPosition.php";
 ```
 
-### Téléphone réel
+### Physical Device
 
-Remplacer `10.0.2.2` par l’adresse IP du PC.
+Replace `10.0.2.2` with the computer's IP address.
 
-Exemple :
+Example:
 
 ```java
 String insertUrl = "http://192.168.100.168/map_project/createPosition.php";
 String showUrl = "http://192.168.100.168/map_project/getPosition.php";
 ```
 
-Le téléphone et le PC doivent être connectés au même réseau Wi-Fi ou hotspot.
+The phone and computer must be connected to the same Wi-Fi network or hotspot.
 
-## Tests backend avec PowerShell
+## Backend Tests with PowerShell
 
-Tester la récupération des positions :
+Test position retrieval:
 
 ```powershell
 Invoke-RestMethod -Uri "http://localhost/map_project/getPosition.php" -Method GET
 ```
 
-Tester l’insertion :
+Test insertion:
 
 ```powershell
 $body = @{
@@ -287,37 +283,37 @@ Invoke-RestMethod `
     -ContentType "application/x-www-form-urlencoded"
 ```
 
-Vérifier dans phpMyAdmin :
+Verify the result in phpMyAdmin:
 
 ```sql
 USE map_project;
 SELECT * FROM `positions` ORDER BY id DESC;
 ```
 
-## Scénario de test Android
+## Android Test Scenario
 
 ```text
-1. Démarrer Apache et MySQL dans XAMPP.
-2. Tester getPosition.php dans le navigateur.
-3. Lancer l’application Android.
-4. Accepter la permission de localisation.
-5. Attendre la réception d’une position.
-6. Vérifier que la position est envoyée au serveur.
-7. Vérifier phpMyAdmin > map_project > positions.
-8. Cliquer sur "Afficher La Map".
-9. Vérifier que OpenStreetMap s’ouvre.
-10. Vérifier que les markers apparaissent sur la carte.
+1. Start Apache and MySQL in XAMPP.
+2. Test getPosition.php in the browser.
+3. Launch the Android application.
+4. Grant location permission.
+5. Wait for the application to retrieve a position.
+6. Verify that the position is sent to the server.
+7. Check phpMyAdmin > map_project > positions.
+8. Click "Show Map".
+9. Verify that OpenStreetMap opens.
+10. Verify that the markers appear on the map.
 ```
 
-## Captures recommandées
+## Recommended Screenshots
 
-Créer un dossier :
+Create the following directory:
 
 ```text
 docs/screenshots/
 ```
 
-Captures à ajouter :
+Recommended screenshots:
 
 ```text
 docs/screenshots/01_backend_get_position.png
@@ -329,79 +325,79 @@ docs/screenshots/06_position_sent.png
 docs/screenshots/07_osm_markers.png
 ```
 
-Exemple d’intégration :
+Integration example:
 
 ```md
 ![Backend getPosition](docs/screenshots/01_backend_get_position.png)
-![Insertion PowerShell](docs/screenshots/02_powershell_insert_success.png)
-![Table positions](docs/screenshots/03_phpmyadmin_positions.png)
-![Écran Android](docs/screenshots/04_android_home.png)
-![Permission localisation](docs/screenshots/05_permission_location.png)
-![Position envoyée](docs/screenshots/06_position_sent.png)
-![Carte OpenStreetMap](docs/screenshots/07_osm_markers.png)
+![PowerShell insertion](docs/screenshots/02_powershell_insert_success.png)
+![Positions table](docs/screenshots/03_phpmyadmin_positions.png)
+![Android screen](docs/screenshots/04_android_home.png)
+![Location permission](docs/screenshots/05_permission_location.png)
+![Position sent](docs/screenshots/06_position_sent.png)
+![OpenStreetMap markers](docs/screenshots/07_osm_markers.png)
 ```
 
-## Problèmes fréquents
+## Common Issues
 
 ### `NoConnectionError`
 
-Cause probable :
+Possible causes:
 
-* mauvaise URL ;
-* Apache arrêté ;
-* téléphone et PC pas sur le même réseau ;
-* pare-feu Windows bloque Apache.
+* incorrect URL;
+* Apache is not running;
+* the phone and computer are not connected to the same network;
+* Windows Firewall is blocking Apache.
 
-Correction :
+Solutions:
 
-* émulateur : utiliser `10.0.2.2` ;
-* téléphone réel : utiliser l’IP du PC ;
-* autoriser Apache dans le pare-feu.
+* emulator: use `10.0.2.2`;
+* physical device: use the computer's IP address;
+* allow Apache through Windows Firewall.
 
-### Carte vide
+### Empty Map
 
-Cause probable :
+Possible causes:
 
-* pas d’accès Internet ;
-* OSMDroid ne charge pas les tuiles ;
-* permissions réseau manquantes.
+* no Internet access;
+* OSMDroid cannot load map tiles;
+* missing network permissions.
 
-Correction :
+Solutions:
 
-* vérifier `INTERNET` dans le manifest ;
-* vérifier que le téléphone ou l’émulateur a Internet ;
-* vérifier `network_security_config.xml`.
+* verify the `INTERNET` permission in the manifest;
+* verify that the phone or emulator has Internet access;
+* verify `network_security_config.xml`.
 
-### Aucune position en base
+### No Position Stored in the Database
 
-Cause probable :
+Possible causes:
 
-* permission localisation refusée ;
-* GPS désactivé ;
-* URL `createPosition.php` incorrecte ;
-* erreur PHP/MySQL.
+* location permission was denied;
+* GPS is disabled;
+* the `createPosition.php` URL is incorrect;
+* a PHP/MySQL error occurred.
 
-Correction :
+Solutions:
 
-* tester `createPosition.php` avec PowerShell ;
-* vérifier phpMyAdmin ;
-* afficher la réponse serveur dans Logcat.
+* test `createPosition.php` with PowerShell;
+* verify the data in phpMyAdmin;
+* display the server response in Logcat.
 
-## Sécurité et bonnes pratiques
+## Security and Best Practices
 
-Pour une version de production :
+For a production version:
 
-* utiliser HTTPS ;
-* ajouter une authentification ;
-* valider strictement les données côté serveur ;
-* limiter la fréquence d’envoi des positions ;
-* informer l’utilisateur sur la collecte de position ;
-* proposer une option de suppression des données.
+* use HTTPS;
+* add authentication;
+* strictly validate data on the server side;
+* limit the frequency of position submissions;
+* clearly inform the user about location collection;
+* provide an option to delete collected data.
 
 ## Conclusion
 
-Ce lab montre comment construire une application Android de localisation basée sur OpenStreetMap.
+This lab demonstrates how to build an Android location application based on OpenStreetMap.
 
-Il combine la gestion des permissions Android, la récupération de la position avec `LocationManager`, les requêtes HTTP avec Volley, le stockage MySQL avec PHP/PDO et l’affichage cartographique avec OSMDroid.
+It combines Android permission management, location retrieval with `LocationManager`, HTTP requests with Volley, MySQL storage through PHP/PDO, and map visualization with OSMDroid.
 
-Contrairement à Google Maps, cette solution ne nécessite pas de clé API Google Maps ni de carte bancaire.
+Unlike Google Maps, this solution does not require a Google Maps API key or a payment card.
